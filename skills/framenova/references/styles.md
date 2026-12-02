@@ -36,3 +36,11 @@ Un estilo = un bloque de **tokens** en `template/src/theme.ts` (colores, tipogra
 - Fondo oscuro: `bg` = el acento oscurecido al 4–6 % de luminosidad (nunca #000).
 - Fondo claro: `bg` casi blanco con un toque del acento; `bg2` un paso más saturado.
 - Comprueba contraste del texto de subtítulos sobre vídeo: sombra de 3 capas ya incluida.
+
+
+## Oro y acero (motion graphics de marca, probado en reel 9:16 y vídeo de landing)
+Negro cálido `#0A0907` + oro `#E3C070` (lo nuevo, la marca, la palabra clave) + acero `#9AA3AE` y azul hielo `#8CC4FF` (lo viejo, lo frío, lo que se enfría) + rojo `#FF5A4E` SOLO para pérdidas. **El color cuenta la historia** (acero → oro cuando llega la solución).
+- Tipografía: sans geométrica muy gruesa (Sora 700/800) para subtítulos y UI + **serif cursiva** (Playfair Display) en dorado para la palabra clave; texto metálico (degradado vertical con franja oscura al 50 %) para palabras gigantes.
+- Subtítulos: golpes de 1–4 palabras, **centrados**, palabra clave 30 % más grande con subrayado luminoso, entradas variadas (sube / izquierda / derecha) con desenfoque, altura distinta por escena.
+- Escena: suelo con rejilla en perspectiva, motas de luz, viñeta, destello al cambiar, sacudida de cámara en impactos, cristal translúcido con borde dorado. Sin grano en 9:16.
+- 3D real con lente cuando haga falta (ver `3d-cinematic.md`).

@@ -1,6 +1,6 @@
 ---
 name: framenova
-description: Motor de edición de vídeo cinematográfico con IA para reels, TikToks, Shorts y anuncios. Convierte un vídeo en bruto (iPhone, Sony S-Log3, Canon C-Log, Apple Log, webcam…) en un vídeo profesional: cortes fluidos de silencios, colorización/LOG→Rec.709, subtítulos modernos automáticos, motion graphics para cualquier sector (tecnología, IA, automatización, futurista, salud, lujo, creadores…), música con ducking, efectos de sonido, cierre con marca, exportación de máxima calidad para Instagram/TikTok y copy. Construido sobre Remotion. ÚSALA cuando el usuario diga "edita este vídeo", "hazme un reel", "añade subtítulos/motion graphics", "colorízalo", "quiero un vídeo estilo Apple/futurista", "prepara esto para Instagram/TikTok" o pase un vídeo para mejorar. Use when the user wants a raw video turned into a polished social video with subtitles, motion graphics, color grading, music and export.
+description: Motor de edición de vídeo cinematográfico con IA para reels, TikToks, Shorts y anuncios. Convierte un vídeo en bruto (iPhone, Sony S-Log3, Canon C-Log, Apple Log, webcam…) en un vídeo profesional: cortes fluidos de silencios, colorización/LOG→Rec.709, subtítulos modernos automáticos, motion graphics para cualquier sector (tecnología, IA, automatización, futurista, salud, lujo, creadores…), música con ducking, efectos de sonido, cierre con marca, exportación de máxima calidad para Instagram/TikTok y copy. Construido sobre Remotion. ÚSALA cuando el usuario diga "edita este vídeo", "hazme un reel", "añade subtítulos/motion graphics", "colorízalo", "quiero un vídeo estilo Apple/futurista", "prepara esto para Instagram/TikTok" o pase un vídeo para mejorar. También cuando pida un REEL VIRAL sin persona (motion graphics + voz en off + música + 3D) a partir de vídeos de referencia: "analiza estos vídeos", "hazlo igual pero mejor", "guion viral", "voz de ElevenLabs", "reel 9:16 que no baje calidad". Use when the user wants a raw video turned into a polished social video with subtitles, motion graphics, color grading, music and export.
 ---
 
 # FrameNova · el editor de vídeo dentro de Claude
@@ -10,7 +10,7 @@ description: Motor de edición de vídeo cinematográfico con IA para reels, Tik
 Todo vive en esta carpeta de skill:
 - `template/` — proyecto Remotion completo y probado (motor + kit de animación + 6 estilos).
 - `scripts/` — preparación del material, transcripción, cortes, LUTs, audio, render y verificación.
-- `references/` — guías de diseño, color, audio, exportación, copy y sectores. **Léelas cuando toque ese tema.**
+- `references/` — guías de diseño, color, audio, exportación, copy y sectores. **Léelas cuando toque ese tema.** Para un reel viral desde referencias: `viral-reel-playbook.md` (análisis, guion, voz, música, subtítulos, render) y `3d-cinematic.md` (three.js en Remotion).
 - `examples/` — `spec.json` de ejemplo (reacción, ranking, explicador de IA…).
 
 ## 0 · Antes de nada: comprueba el equipo (30 s)
@@ -38,6 +38,8 @@ No empieces a montar sin esto. Haz las preguntas juntas, numeradas, con una resp
 10. **Tono:** serio · cercano · humor · trailer/épico.
 
 **Si hay referencias:** extrae de ellas paleta, tipografía (peso, serif/sans), densidad, ritmo de cortes, tipo de transición y tipo de fondo; elige el preset más cercano y escribe lo que difiera en `brand.json → overrides`. Dile al usuario en una frase qué has entendido de su referencia.
+
+**Reel viral sin persona (referencias → motion graphics + voz en off):** lee `references/viral-reel-playbook.md` y `references/3d-cinematic.md`. Flujo: `python scripts/analyze-reference.py video.mp4 --out work/ref1` (fotogramas cada 0,5 s con su tiempo, cortes, ritmo; MIRA cada hoja) + `scripts/transcribe.mjs` → fórmula de la referencia → **guion nuevo adaptado, sin una sola frase copiada** → el usuario genera voz y canción (no montes antes) → `scripts/group-words.py` → `scripts/voice-speedup.py` (voz ~3,4 palabras/s) → música con su golpe alineado a la palabra clave y efectos de LA LIBRERÍA del usuario (nunca sintetizados) → escenas colgando de los tiempos de la voz → stills en cada evento → render sin recomprimir. CTA según plataforma (reel orgánico: «enlace en mi perfil», no hay botón).
 
 ## 2 · Crea el proyecto
 
@@ -118,6 +120,8 @@ Un mensaje corto: ruta del MP4 en `out/READY/`, portada, **copy** (ver `referenc
 6. **Calidad de entrega:** H.264 High crf 10, bt709, yuv420p, AAC 320k, resolución nativa (1080×1920), sin recomprimir dos veces, nitidez suave. Verifica siempre.
 7. **Honestidad:** di lo que no pudiste comprobar y avisa de claims de salud/finanzas/legales o de contenido de terceros (derechos).
 8. **Una cosa a la vez:** itera con stills baratos; el render completo solo cuando el usuario (o tú) estéis seguros.
+9. **Las referencias son estructura, no texto.** Copia la fórmula (gancho, pérdida visible, 3 verbos, objeción, eslogan, cierre) y cambia palabras, cifras y ejemplos; el usuario rechaza un guion que suena igual. Cada reacción suya con un segundo concreto se arregla en ese segundo y pasa a ser regla.
+10. **Nunca escenas vacías ni apagadas** y nada de efectos de sonido sintetizados si el usuario tiene librería propia: pídesela y úsala.
 
 ## Si algo falla
 - *"No frame found" en el render* → el vídeo es HEVC 10 bits: pásalo por `prep-footage`.
