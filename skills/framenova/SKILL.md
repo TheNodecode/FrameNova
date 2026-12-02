@@ -10,7 +10,7 @@ description: Motor de edición de vídeo cinematográfico con IA para reels, Tik
 Todo vive en esta carpeta de skill:
 - `template/` — proyecto Remotion completo y probado (motor + kit de animación + 6 estilos).
 - `scripts/` — preparación del material, transcripción, cortes, LUTs, audio, render y verificación.
-- `references/` — guías de diseño, color, audio, exportación, copy y sectores. **Léelas cuando toque ese tema.** Para un reel viral desde referencias: `viral-reel-playbook.md` (análisis, guion, voz, música, subtítulos, render) y `3d-cinematic.md` (three.js en Remotion).
+- `references/` — guías de diseño, color, audio, exportación, copy y sectores. **Léelas cuando toque ese tema.** Para un reel viral desde referencias: `viral-reel-playbook.md` (análisis, guion, voz, música, subtítulos, render) y `3d-cinematic.md` (three.js en Remotion). Marcas con estilo guardado: `brands/` (hoy `brands/nova.md`); ejemplo de código completo de un reel aprobado: `examples/nova-reel-arm/`.
 - `examples/` — `spec.json` de ejemplo (reacción, ranking, explicador de IA…).
 
 ## 0 · Antes de nada: comprueba el equipo (30 s)
